@@ -1,0 +1,16 @@
+{
+  "name": "aml-research-platform",
+  "version": "2.0.0",
+  "description": "AI-Based AML Detection Platform - Final Year Project (Caleb University, 2026)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "reset-db": "node lib/resetDb.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "better-sqlite3": "^12.11.1"
+  }
+}

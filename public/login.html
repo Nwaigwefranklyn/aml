@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In | AML Research Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0f172a,#1d4ed8);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.login-box{background:#fff;border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,.4);width:100%;max-width:420px;overflow:hidden;}
+.login-head{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);padding:2.5rem 2rem 2rem;text-align:center;color:#fff;}
+.logo-circle{width:60px;height:60px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;margin:0 auto 1rem;}
+.login-head h1{font-size:1.2rem;font-weight:700;margin-bottom:.3rem;}
+.login-head p{font-size:.78rem;opacity:.85;}
+.login-body{padding:2rem;}
+.field{margin-bottom:1.25rem;}
+.field label{display:block;font-size:.75rem;font-weight:600;color:#374151;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.04em;}
+.field input{width:100%;padding:.75rem .9rem;border:1.5px solid #e5e7eb;border-radius:8px;font-size:.9rem;transition:border .15s;font-family:inherit;}
+.field input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.btn-login{width:100%;padding:.85rem;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:700;cursor:pointer;transition:background .15s;margin-top:.5rem;}
+.btn-login:hover{background:#1d4ed8;}
+.btn-login:disabled{opacity:.6;cursor:not-allowed;}
+.error-msg{background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;padding:.7rem 1rem;border-radius:8px;font-size:.8rem;margin-bottom:1.25rem;display:none;}
+.error-msg.show{display:block;}
+.hint-box{margin-top:1.5rem;padding:.85rem 1rem;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;font-size:.72rem;color:#64748b;line-height:1.7;}
+.hint-box strong{color:#374151;}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+  <div class="login-head">
+    <div class="logo-circle">AML</div>
+    <h1>AML Research Platform</h1>
+    <p>AI-Based Anti-Money Laundering Detection</p>
+  </div>
+  <div class="login-body">
+    <div class="error-msg" id="errorMsg"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" autocomplete="username" required/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" autocomplete="current-password" required/>
+      </div>
+      <button type="submit" class="btn-login" id="btnLogin">Sign In</button>
+    </form>
+    <div class="hint-box">
+      <strong>Admin:</strong> admin / admin123<br/>
+      <strong>Analyst:</strong> j.analyst / analyst123
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const errorBox = document.getElementById('errorMsg');
+  const btn = document.getElementById('btnLogin');
+
+  errorBox.classList.remove('show');
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      errorBox.textContent = data.error || 'Login failed.';
+      errorBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+      return;
+    }
+
+    window.location.href = '/';
+  } catch (err) {
+    errorBox.textContent = 'Could not connect to server. Please try again.';
+    errorBox.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+  }
+});
+</script>
+</body>
+</html>

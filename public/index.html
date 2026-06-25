@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AML Research Platform</title>
+<link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">AML</div>
+      <div>
+        <div class="sb-title">AML Research Platform</div>
+        <div class="sb-sub">AI-Based AML Detection</div>
+      </div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">--</div>
+      <div>
+        <div class="sb-uname" id="sbUname">Loading...</div>
+        <div class="sb-urole" id="sbUrole">--</div>
+      </div>
+    </div>
+    <span class="role-pill" id="rolePill">--</span>
+  </div>
+
+  <div class="nav-scroll">
+    <!-- ADMIN NAVIGATION -->
+    <nav id="adminNav" style="display:none;">
+      <div class="nav-sec">
+        <div class="nav-sec-title">Overview</div>
+        <div class="nav-item" data-page="admin-dashboard" onclick="goTo('admin-dashboard',this)"><span class="nav-icon">&#128202;</span><span>Dashboard</span></div>
+      </div>
+      <div class="nav-sec">
+        <div class="nav-sec-title">Administration</div>
+        <div class="nav-item" data-page="admin-users" onclick="goTo('admin-users',this)"><span class="nav-icon">&#128100;</span><span>User Management</span></div>
+        <div class="nav-item" data-page="admin-rules" onclick="goTo('admin-rules',this)"><span class="nav-icon">&#9881;&#65039;</span><span>Rules &amp; Thresholds</span></div>
+        <div class="nav-item" data-page="admin-watchlist" onclick="goTo('admin-watchlist',this)"><span class="nav-icon">&#128065;&#65039;</span><span>Watchlist Management</span></div>
+        <div class="nav-item" data-page="admin-audit" onclick="goTo('admin-audit',this)"><span class="nav-icon">&#128220;</span><span>Audit Logs</span></div>
+      </div>
+      <div class="nav-sec">
+        <div class="nav-sec-title">Insights</div>
+        <div class="nav-item" data-page="admin-analytics" onclick="goTo('admin-analytics',this)"><span class="nav-icon">&#128201;</span><span>Analytics</span></div>
+        <div class="nav-item" data-page="admin-settings" onclick="goTo('admin-settings',this)"><span class="nav-icon">&#128295;</span><span>System Settings</span></div>
+      </div>
+    </nav>
+
+    <!-- ANALYST NAVIGATION -->
+    <nav id="analystNav" style="display:none;">
+      <div class="nav-sec">
+        <div class="nav-sec-title">Overview</div>
+        <div class="nav-item" data-page="analyst-dashboard" onclick="goTo('analyst-dashboard',this)"><span class="nav-icon">&#128202;</span><span>Dashboard</span></div>
+      </div>
+      <div class="nav-sec">
+        <div class="nav-sec-title">Monitoring</div>
+        <div class="nav-item" data-page="analyst-transactions" onclick="goTo('analyst-transactions',this)"><span class="nav-icon">&#128179;</span><span>Transactions</span></div>
+        <div class="nav-item" data-page="analyst-alerts" onclick="goTo('analyst-alerts',this)"><span class="nav-icon">&#128276;</span><span>Alerts</span><span class="nav-badge" id="navAlertBadge"></span></div>
+        <div class="nav-item" data-page="analyst-cases" onclick="goTo('analyst-cases',this)"><span class="nav-icon">&#128203;</span><span>Case Management</span></div>
+        <div class="nav-item" data-page="analyst-risk" onclick="goTo('analyst-risk',this)"><span class="nav-icon">&#129302;</span><span>Risk Scoring</span></div>
+        <div class="nav-item" data-page="analyst-strs" onclick="goTo('analyst-strs',this)"><span class="nav-icon">&#128196;</span><span>STR Reports</span></div>
+      </div>
+      <div class="nav-sec">
+        <div class="nav-sec-title">Account</div>
+        <div class="nav-item" data-page="analyst-profile" onclick="goTo('analyst-profile',this)"><span class="nav-icon">&#128100;</span><span>Profile</span></div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="sb-logout" onclick="logout()">&#128274; Sign Out</div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="tb-left">
+        <button class="hamburger" onclick="toggleSB()">&#9776;</button>
+        <div>
+          <div class="tb-title" id="pgTitle">Dashboard</div>
+          <div class="tb-bread" id="pgBread">Home &rsaquo; Dashboard</div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-utext"><strong id="tbName">--</strong><span id="tbRole">--</span></div>
+        <div class="tb-av" id="tbAvatar">--</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ADMIN: DASHBOARD ================= -->
+  <div class="page" id="pg-admin-dashboard">
+    <div style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem;font-weight:700;">System Overview</h2>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:.3rem;">Platform-wide health, user activity, and compliance posture at a glance.</p>
+    </div>
+    <div class="stats-grid" id="adminStatsGrid"></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-hd"><div><div class="card-title">Recent System Activity</div><div class="card-sub">Latest entries from the audit trail</div></div><button class="btn btn-p btn-sm" onclick="goTo('admin-audit',null)">View All Logs</button></div>
+        <div class="card-bd" id="adminRecentAudit"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">&#128100; User Activity</div><button class="btn btn-s btn-sm" onclick="goTo('admin-users',null)">Manage</button></div>
+        <div class="card-bd" style="padding:0;"><table><thead><tr><th>User</th><th>Role</th><th>Status</th></tr></thead><tbody id="adminRecentUsers"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: USER MANAGEMENT ================= -->
+  <div class="page" id="pg-admin-users">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128100; User Management</div><div class="card-sub">Create, monitor, and remove Admin and Analyst accounts</div></div><button class="btn btn-p btn-sm" onclick="openUserModal()">+ New User</button></div>
+      <div style="padding:0;"><table><thead><tr><th>Status</th><th>Username</th><th>Full Name</th><th>Role</th><th>Last Login</th><th>Created</th><th></th></tr></thead><tbody id="userBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: RULES & THRESHOLDS ================= -->
+  <div class="page" id="pg-admin-rules">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#9881;&#65039; Rules &amp; Thresholds</div><div class="card-sub">Rule-based pre-screening layer feeding the AI Detection Engine (Ch. 3, Fig. 3.2)</div></div><button class="btn btn-p btn-sm" onclick="openRuleModal()">+ New Rule</button></div>
+      <div style="padding:0;"><table><thead><tr><th>Active</th><th>Rule Name</th><th>Type</th><th>Condition</th><th>AI Weight</th><th>Created</th><th></th></tr></thead><tbody id="ruleBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: WATCHLIST ================= -->
+  <div class="page" id="pg-admin-watchlist">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128065;&#65039; Watchlist Management</div><div class="card-sub">Sanctioned and high-risk entities checked against incoming transactions</div></div><button class="btn btn-p btn-sm" onclick="openWatchlistModal()">+ Add Entry</button></div>
+      <div style="padding:0;"><table><thead><tr><th>Risk</th><th>Entity</th><th>Type</th><th>Account</th><th>Reason</th><th>Source</th><th>Status</th><th></th></tr></thead><tbody id="watchlistBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: AUDIT LOGS ================= -->
+  <div class="page" id="pg-admin-audit">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128220; Audit Logs</div><div class="card-sub">Immutable record of all system and user activity</div></div></div>
+      <div class="card-bd">
+        <div class="filters">
+          <div class="fg"><label class="fl">Action Type</label><select class="fs" id="audit-action" onchange="loadAuditLogs()"><option value="all">All Actions</option></select></div>
+          <div class="fg"><label class="fl">Username Contains</label><input class="fi" id="audit-user" placeholder="e.g. admin" oninput="loadAuditLogs()"/></div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Entity</th><th>IP Address</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: ANALYTICS ================= -->
+  <div class="page" id="pg-admin-analytics">
+    <div class="g2e" style="margin-bottom:1.25rem;">
+      <div class="card"><div class="card-hd"><div class="card-title">&#128202; Transactions by Status</div></div><div class="card-bd" id="analyticsByStatus"></div></div>
+      <div class="card"><div class="card-hd"><div class="card-title">&#9888;&#65039; Transactions by Risk Level</div></div><div class="card-bd" id="analyticsByRisk"></div></div>
+    </div>
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div class="card-hd"><div class="card-title">&#129302; Transaction Volume by AI Model</div></div>
+      <div style="padding:0;"><table><thead><tr><th>AI Model</th><th>Transactions Processed</th><th>Avg. Risk Score</th></tr></thead><tbody id="analyticsByModel"></tbody></table></div>
+    </div>
+    <div class="g3">
+      <div class="card"><div class="card-hd"><div class="card-title">Cases by Status</div></div><div class="card-bd" id="analyticsCases"></div></div>
+      <div class="card"><div class="card-hd"><div class="card-title">STRs by Status</div></div><div class="card-bd" id="analyticsSTRs"></div></div>
+      <div class="card"><div class="card-hd"><div class="card-title">Alerts by Severity</div></div><div class="card-bd" id="analyticsAlerts"></div></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: SYSTEM SETTINGS ================= -->
+  <div class="page" id="pg-admin-settings">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128295; System Settings</div><div class="card-sub">Platform-wide configuration values</div></div></div>
+      <div class="card-bd" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: DASHBOARD ================= -->
+  <div class="page" id="pg-analyst-dashboard">
+    <div style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem;font-weight:700;">Welcome back</h2>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:.3rem;">Real-time monitoring of AI-flagged transactions, alerts, and your assigned cases.</p>
+    </div>
+    <div class="stats-grid" id="analystStatsGrid"></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-hd"><div><div class="card-title">Recent Transaction Activity</div><div class="card-sub">Most recent monitored transactions</div></div><button class="btn btn-p btn-sm" onclick="goTo('analyst-transactions',null)">View All</button></div>
+        <div style="padding:0;"><table><thead><tr><th>Txn Ref</th><th>Account</th><th>Amount</th><th>AI Risk</th><th>Status</th><th></th></tr></thead><tbody id="dashTxnBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">&#128276; Active Alerts</div><button class="btn btn-s btn-sm" onclick="goTo('analyst-alerts',null)">All Alerts</button></div>
+        <div class="card-bd" style="padding:.75rem;"><div class="al-list" id="dashAlertList"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: TRANSACTIONS ================= -->
+  <div class="page" id="pg-analyst-transactions">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128179; Transaction Monitoring</div><div class="card-sub">AI-powered real-time AML screening</div></div></div>
+      <div class="card-bd">
+        <div class="filters">
+          <div class="fg"><label class="fl">Type</label><select class="fs" id="f-type" onchange="loadTransactions()"><option value="all">All Types</option><option>Wire Transfer</option><option>Cash Deposit</option><option>Cryptocurrency</option><option>International Transfer</option><option>SWIFT</option><option>Mobile Money</option><option>POS Transaction</option></select></div>
+          <div class="fg"><label class="fl">Risk Level</label><select class="fs" id="f-risk" onchange="loadTransactions()"><option value="all">All Levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+          <div class="fg"><label class="fl">Status</label><select class="fs" id="f-stat" onchange="loadTransactions()"><option value="all">All Status</option><option value="suspicious">Suspicious</option><option value="flagged">Flagged</option><option value="pending">Pending</option><option value="normal">Normal</option></select></div>
+          <div class="fg"><label class="fl">Search</label><input class="fi" id="f-search" placeholder="Account, Ref, Name..." oninput="loadTransactions()"/></div>
+        </div>
+        <div class="tw"><table><thead><tr><th>Txn Ref</th><th>Date / Time</th><th>Account</th><th>Type</th><th>Amount</th><th>Route</th><th>AI Risk Score</th><th>Status</th><th></th></tr></thead><tbody id="txnBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: ALERTS ================= -->
+  <div class="page" id="pg-analyst-alerts">
+    <div class="g2">
+      <div class="card"><div class="card-hd"><div class="card-title">&#128276; All Alerts</div>
+        <select class="fs" id="alertFilter" style="width:auto;" onchange="loadAlerts()"><option value="all">All Severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      </div><div class="card-bd"><div class="al-list" id="alertList"></div></div></div>
+      <div class="card"><div class="card-hd"><div class="card-title">&#128202; Alert Overview</div></div><div class="card-bd" id="alertStats"></div></div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: CASE MANAGEMENT (Kanban) ================= -->
+  <div class="page" id="pg-analyst-cases">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128203; Case Management</div><div class="card-sub">Drag-free Kanban view — click a card to update its status</div></div><button class="btn btn-p btn-sm" onclick="openCaseModal()">+ New Case</button></div>
+      <div class="card-bd">
+        <div class="kanban" id="caseKanban"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: RISK SCORING ================= -->
+  <div class="page" id="pg-analyst-risk">
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div class="card-hd"><div><div class="card-title">&#129302; AI Model Performance</div><div class="card-sub">Computed against the eight-variable evaluation framework (Chapter 3, Table 3.1)</div></div></div>
+      <div style="padding:0;"><table><thead><tr><th>AI Model</th><th>Sample Size</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>FPR</th><th>Latency</th><th>Adaptability</th><th>Scalability</th></tr></thead><tbody id="riskModelBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">&#128202; Risk Score Distribution</div></div>
+      <div class="card-bd" id="riskDistribution"></div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: STR REPORTS ================= -->
+  <div class="page" id="pg-analyst-strs">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-title">&#128196; Suspicious Transaction Reports (STR)</div><div class="card-sub">Reports filed with the regulatory authority</div></div><button class="btn btn-p btn-sm" onclick="openSTRModal()">+ File New STR</button></div>
+      <div style="padding:0;"><table><thead><tr><th>STR Ref</th><th>Case</th><th>Account</th><th>Holder</th><th>Amount</th><th>Filed By</th><th>Date Filed</th><th>Status</th><th></th></tr></thead><tbody id="strBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYST: PROFILE ================= -->
+  <div class="page" id="pg-analyst-profile">
+    <div class="g2e">
+      <div class="card"><div class="card-hd"><div class="card-title">&#128100; My Profile</div></div>
+        <div class="card-bd">
+          <form id="profileForm" onsubmit="submitProfile(event)">
+            <div class="form-field"><label>Full Name</label><input type="text" id="profile-fullname"/></div>
+            <div class="form-row">
+              <div class="form-field"><label>Email</label><input type="email" id="profile-email"/></div>
+              <div class="form-field"><label>Phone</label><input type="text" id="profile-phone"/></div>
+            </div>
+            <div class="form-field"><label>Username</label><input type="text" id="profile-username" disabled style="background:#f3f4f6;"/></div>
+            <button type="submit" class="btn btn-p">Save Changes</button>
+          </form>
+        </div>
+      </div>
+      <div class="card"><div class="card-hd"><div class="card-title">&#128272; Change Password</div></div>
+        <div class="card-bd">
+          <form id="pwForm" onsubmit="submitPasswordChange(event)">
+            <div class="form-field"><label>Current Password</label><input type="password" id="pw-current" required/></div>
+            <div class="form-field"><label>New Password</label><input type="password" id="pw-new" required minlength="6"/></div>
+            <button type="submit" class="btn btn-p">Update Password</button>
+          </form>
+          <div class="divline"></div>
+          <div class="dl" style="margin-bottom:.6rem;">My Workload Summary</div>
+          <div id="profileStats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<div class="modal" id="txnModal">
+  <div class="modal-box">
+    <div class="modal-hd"><div class="modal-title" id="txnModalTitle">Transaction Details</div><button class="modal-close" onclick="closeModal('txnModal')">&#10005;</button></div>
+    <div class="modal-bd" id="txnModalBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="caseModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title">New Case</div><button class="modal-close" onclick="closeModal('caseModal')">&#10005;</button></div>
+    <div class="modal-bd">
+      <form id="caseForm" onsubmit="submitCase(event)">
+        <div class="form-field"><label>Case Type</label><input type="text" id="case-type" required placeholder="e.g. Structuring, Layering"/></div>
+        <div class="form-field"><label>Amount</label><input type="number" id="case-amount" placeholder="0"/></div>
+        <div class="form-field"><label>Currency</label><select id="case-currency"><option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+        <div class="form-field"><label>Priority</label><select id="case-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div>
+        <div class="form-field"><label>Notes</label><textarea id="case-notes" placeholder="Investigation notes..."></textarea></div>
+        <button type="submit" class="btn btn-p" style="width:100%;">Create Case</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="caseDetailModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title" id="caseDetailTitle">Case Details</div><button class="modal-close" onclick="closeModal('caseDetailModal')">&#10005;</button></div>
+    <div class="modal-bd" id="caseDetailBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="strModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title">File New STR</div><button class="modal-close" onclick="closeModal('strModal')">&#10005;</button></div>
+    <div class="modal-bd">
+      <form id="strForm" onsubmit="submitSTR(event)">
+        <div class="form-field"><label>Account Number</label><input type="text" id="str-account" placeholder="ACC-10001"/></div>
+        <div class="form-field"><label>Amount</label><input type="number" id="str-amount" placeholder="0"/></div>
+        <div class="form-field"><label>Currency</label><select id="str-currency"><option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+        <div class="form-field"><label>Reason for Filing</label><textarea id="str-reason" required placeholder="Describe the suspicious activity..."></textarea></div>
+        <button type="submit" class="btn btn-p" style="width:100%;">File STR</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="strDetailModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title" id="strDetailTitle">STR Details</div><button class="modal-close" onclick="closeModal('strDetailModal')">&#10005;</button></div>
+    <div class="modal-bd" id="strDetailBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="userModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title">Create New User</div><button class="modal-close" onclick="closeModal('userModal')">&#10005;</button></div>
+    <div class="modal-bd">
+      <form id="userForm" onsubmit="submitUser(event)">
+        <div class="form-field"><label>Full Name</label><input type="text" id="user-fullname" required/></div>
+        <div class="form-field"><label>Username</label><input type="text" id="user-username" required/></div>
+        <div class="form-field"><label>Password</label><input type="password" id="user-password" required minlength="6"/></div>
+        <div class="form-field"><label>Email</label><input type="email" id="user-email"/></div>
+        <div class="form-field"><label>Role</label><select id="user-role"><option value="analyst">Compliance Analyst (monitoring only)</option><option value="admin">Administrator (full access)</option></select></div>
+        <button type="submit" class="btn btn-p" style="width:100%;">Create User</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="ruleModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title">New Detection Rule</div><button class="modal-close" onclick="closeModal('ruleModal')">&#10005;</button></div>
+    <div class="modal-bd">
+      <form id="ruleForm" onsubmit="submitRule(event)">
+        <div class="form-field"><label>Rule Name</label><input type="text" id="rule-name" required/></div>
+        <div class="form-field"><label>Description</label><textarea id="rule-description"></textarea></div>
+        <div class="form-field"><label>Rule Type</label><select id="rule-type"><option value="threshold">Threshold</option><option value="frequency">Frequency</option><option value="geography">Geography</option><option value="pattern">Pattern</option></select></div>
+        <div class="form-row">
+          <div class="form-field"><label>Parameter Field</label><input type="text" id="rule-param" placeholder="e.g. amount" required/></div>
+          <div class="form-field"><label>Operator</label><select id="rule-operator"><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option><option>=</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Threshold Value</label><input type="number" id="rule-threshold" required/></div>
+          <div class="form-field"><label>AI Risk Weight (0&ndash;1)</label><input type="number" id="rule-weight" step="0.05" min="0" max="1" value="0.2"/></div>
+        </div>
+        <button type="submit" class="btn btn-p" style="width:100%;">Create Rule</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="watchlistModal">
+  <div class="modal-box sm">
+    <div class="modal-hd"><div class="modal-title">Add Watchlist Entry</div><button class="modal-close" onclick="closeModal('watchlistModal')">&#10005;</button></div>
+    <div class="modal-bd">
+      <form id="watchlistForm" onsubmit="submitWatchlist(event)">
+        <div class="form-field"><label>Entity Name</label><input type="text" id="wl-name" required/></div>
+        <div class="form-field"><label>Entity Type</label><select id="wl-type"><option value="individual">Individual</option><option value="organisation">Organisation</option><option value="account">Account</option></select></div>
+        <div class="form-field"><label>Account Number (optional)</label><input type="text" id="wl-account"/></div>
+        <div class="form-field"><label>Reason</label><textarea id="wl-reason" required></textarea></div>
+        <div class="form-row">
+          <div class="form-field"><label>Source List</label><input type="text" id="wl-source" placeholder="e.g. Internal Watchlist"/></div>
+          <div class="form-field"><label>Risk Level</label><select id="wl-risk"><option value="medium">Medium</option><option value="high" selected>High</option><option value="critical">Critical</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-p" style="width:100%;">Add to Watchlist</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
